@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Атлас «Цифрового Димы» — KUMAR-GPT / Dima-31B</title>
+  <meta name="description" content="Интерактивный инженерный атлас проекта KUMAR-GPT: как из 761 286 сообщений чата собирается персональная LLM Dima-31B на базе Gemma 4 31B — данные, QLoRA, CPT, SFT, DPO, оценка и прод.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13110e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Unbounded:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+
+  <div class="frame">
+    <aside class="rail" aria-label="Разделы атласа">
+      <a class="mast" href="#/">
+        <span class="mast-kicker">KUMAR-GPT · полевой атлас</span>
+        <span class="mast-title">Цифровой<br>Дима</span>
+        <span class="mast-sub">Dima-31B · Gemma 4 Heretic</span>
+      </a>
+      <nav id="rail-nav" class="rail-nav"></nav>
+      <div class="rail-foot">
+        <button type="button" class="kbd-btn" id="open-palette" aria-keyshortcuts="Control+K Meta+K /">
+          <span>Быстрый переход</span><kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">
+          <span class="theme-ico" aria-hidden="true"></span><span class="theme-label">Ночная смена</span>
+        </button>
+        <p class="live-chip" id="live-chip"></p>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <a class="topbar-title" href="#/">Цифровой Дима</a>
+      <button type="button" class="topbar-btn" id="open-palette-m" aria-label="Быстрый переход">⌕</button>
+      <button type="button" class="topbar-btn" id="open-drawer" aria-label="Открыть разделы" aria-controls="drawer">☰</button>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div id="view" class="view"></div>
+      <footer class="colophon">
+        <p>Атлас собран из агрегированных артефактов проекта: конфигов, статистики датасетов, синтетического бенчмарка и логов обучения. Ни одной реальной переписки, holdout-эпизода или идентификатора здесь нет — все диалоги в примерах синтетические.</p>
+        <p class="colophon-meta" id="colophon-meta"></p>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="drawer" class="drawer" aria-label="Разделы атласа" closedby="any">
+    <form method="dialog"><button class="drawer-close" aria-label="Закрыть">✕</button></form>
+    <nav id="drawer-nav" class="rail-nav"></nav>
+  </dialog>
+
+  <dialog id="palette" class="palette" aria-labelledby="palette-title" closedby="any">
+    <h1 id="palette-title" class="visually-hidden">Быстрый переход</h1>
+    <div class="palette-head">
+      <span aria-hidden="true">⌕</span>
+      <input id="palette-input" type="search" autocomplete="off" spellcheck="false"
+        placeholder="Раздел, сценарий, стикер, термин…" aria-label="Поиск по атласу"
+        role="combobox" aria-expanded="true" aria-controls="palette-list" autofocus>
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="palette-list" class="palette-list" role="listbox" aria-label="Результаты"></ul>
+  </dialog>
+
+  <dialog id="probe-dialog" class="probe-dialog" aria-labelledby="probe-title" closedby="any">
+    <div id="probe-body"></div>
+  </dialog>
+
+  <div id="term-pop" class="term-pop" popover="auto" role="tooltip"></div>
+
+  <noscript><p class="noscript">Атлас интерактивный: включите JavaScript.</p></noscript>
+</body>
+</html>
